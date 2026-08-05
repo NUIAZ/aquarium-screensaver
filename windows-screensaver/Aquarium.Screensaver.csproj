@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Windows screensaver host: a WinForms app that shows screensaver.html in a
+    fullscreen WebView2 on every monitor. Targets .NET Framework 4.8 because
+    Windows 11 ships it (and the WebView2 runtime) in the box — the built .scr
+    runs on a stock machine with nothing to install.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Aquarium.Screensaver</RootNamespace>
+    <AssemblyName>Aquarium</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <!-- Lets `dotnet build` compile net48 without the VS targeting pack installed -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The whole screensaver page ships inside the exe as a resource -->
+    <EmbeddedResource Include="screensaver.html" />
+  </ItemGroup>
+
+  <!-- Windows only recognizes screensavers by the .scr extension -->
+  <Target Name="MakeScr" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(TargetDir)$(AssemblyName).scr" />
+  </Target>
+
+</Project>

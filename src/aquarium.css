@@ -1,0 +1,122 @@
+/* ============ Aquarium idle screensaver (Marine Aquarium-style) ============
+   Imported by Aquarium.tsx. All classes are namespaced `aquarium-*`. */
+
+.aquarium {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    overflow: hidden;
+    cursor: none;
+    user-select: none;
+    /* Near-black open water with a very subtle deep-navy vignette */
+    background:
+        radial-gradient(ellipse 80% 70% at 50% 50%, #030812 0%, #000000 100%);
+    animation: aquarium-fade-in 0.8s ease-out both;
+}
+@keyframes aquarium-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Coral reef corners */
+.aquarium-reef {
+    position: absolute;
+    bottom: 0;
+    width: 44%;
+    min-width: 360px;
+    max-width: 780px;
+    height: 50%;
+    min-height: 240px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.9));
+}
+.aquarium-reef-left  { left: 0;  }
+.aquarium-reef-right { right: 0; }
+
+/* Medallion watermark — centered, slow fade, sits behind fish */
+.aquarium-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(36vw, 41.4vh, 396px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    animation: aquarium-watermark-pulse 18s ease-in-out infinite;
+    filter: drop-shadow(0 0 36px rgba(120, 200, 255, 0.25));
+}
+.aquarium-watermark > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+@keyframes aquarium-watermark-pulse {
+    0%, 100% { opacity: 0.05; transform: translate(-50%, -50%) scale(1);    }
+    50%      { opacity: 0.45; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+.aquarium-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Fish — inline SVG, positioned absolutely, CSS translate */
+.aquarium-fish {
+    position: absolute;
+    display: inline-block;
+    filter: drop-shadow(0 3px 10px rgba(0,0,0,0.5));
+    will-change: transform;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+.aquarium-fish > svg { width: 100%; height: 100%; }
+.aquarium-fish-ltr {
+    left: -8vw;
+    animation-name: aquarium-fish-ltr;
+}
+.aquarium-fish-rtl {
+    right: -8vw;
+    animation-name: aquarium-fish-rtl;
+    transform: scaleX(-1);
+}
+@keyframes aquarium-fish-ltr {
+    from { transform: translateX(0); }
+    to   { transform: translateX(116vw); }
+}
+@keyframes aquarium-fish-rtl {
+    from { transform: translateX(0) scaleX(-1); }
+    to   { transform: translateX(-116vw) scaleX(-1); }
+}
+
+/* Bubbles rising from the sand */
+.aquarium-bubble {
+    position: absolute;
+    bottom: 28px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 35%, rgba(255,255,255,0.1) 70%, transparent 100%);
+    box-shadow: inset 0 0 4px rgba(255,255,255,0.4);
+    opacity: 0;
+    animation-name: aquarium-bubble-rise;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+}
+@keyframes aquarium-bubble-rise {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 0.85; }
+    100% { transform: translate(var(--bubble-drift, 0px), -100vh); opacity: 0; }
+}
+
+/* Dismissal hint */
+.aquarium-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    pointer-events: none;
+}

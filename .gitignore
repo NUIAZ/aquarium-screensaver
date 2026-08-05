@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+bin/
+obj/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

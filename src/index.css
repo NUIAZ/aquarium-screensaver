@@ -1,0 +1,74 @@
+/* Demo page styling — deep-ocean theme to match the screensaver. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+    background: radial-gradient(ellipse 90% 80% at 50% 40%, #06121f 0%, #020609 100%);
+    color: #bcd8ea;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.landing {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    text-align: center;
+    padding: 24px;
+}
+
+.landing h1 {
+    color: #5fc2ff;
+    letter-spacing: 14px;
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 300;
+    text-shadow: 0 0 22px rgba(95, 194, 255, 0.45);
+    /* Compensate for letter-spacing after the last glyph */
+    margin-left: 14px;
+}
+
+.tagline { color: #7fa8c0; }
+
+.triggers {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: #9cc0d6;
+}
+
+.triggers .key {
+    display: inline-block;
+    min-width: 110px;
+    margin-right: 12px;
+    padding: 3px 10px;
+    border: 1px solid #1c4258;
+    border-radius: 4px;
+    color: #5fc2ff;
+    background: #081826;
+    text-align: center;
+}
+
+.launch {
+    background: transparent;
+    border: 1px solid #5fc2ff;
+    color: #5fc2ff;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 28px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.launch:hover {
+    background: #5fc2ff;
+    color: #021018;
+    box-shadow: 0 0 24px rgba(95, 194, 255, 0.55);
+}
