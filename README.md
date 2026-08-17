@@ -17,8 +17,8 @@ a slowly pulsing medallion watermark. Every activation reshuffles the cast.
 **Instant preview:** open [`demo.html`](demo.html) — a self-contained,
 zero-dependency vanilla-JS port with the watermark embedded. Double-click it, or
 use the hosted demo:
-**[React demo](https://mattrogers587-source.github.io/aquarium-screensaver/)** ·
-**[single-file demo](https://mattrogers587-source.github.io/aquarium-screensaver/demo.html)**
+**[React demo](https://nuiaz.github.io/aquarium-screensaver/)** ·
+**[single-file demo](https://nuiaz.github.io/aquarium-screensaver/demo.html)**
 (published by the included workflow on every push, once GitHub Pages is enabled:
 Settings → Pages → Source: *GitHub Actions*).
 
